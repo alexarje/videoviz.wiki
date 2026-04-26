@@ -1,10 +1,9 @@
 # Controls
 
 ## Duration
-**Duration** controls how many frames are kept in the rolling videogram buffers.
+Duration is currently **fixed** (no slider).
 
-- Larger values show a longer time history, but require more CPU/memory.
-- Default: **320** frames.
+- **Fixed value**: **400** frames (to match the square videogram canvases).
 
 ## Mirror
 Mirrors the camera (and motion) view only. Videograms keep a fixed orientation so they remain comparable over time.
@@ -26,4 +25,10 @@ If enabled, the current diff frame is scaled so the brightest motion becomes 255
 
 - Useful to make subtle motion visible.
 - With a non-zero threshold, normalization happens after thresholding.
+
+## Self-similarity
+The self-similarity matrix is computed over recent frames:
+
+- With **Frame Differencing off**: similarity is computed from the **raw** video.
+- With **Frame Differencing on**: similarity is computed from the **motion/diff** image.
 

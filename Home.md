@@ -45,11 +45,12 @@ You can also open `index.html` directly, but some browsers are stricter about ca
 5. Click **Stop Camera** to end capture.
 
 ## Controls (current defaults)
-- **Duration**: number of frames kept in the rolling buffers (**default: 320**)
-- **Mirror**: mirrors only the camera/motion view (videograms keep a fixed orientation)
-- **Frame Differencing**: toggles motion/difference processing (**default: off**)
-- **Threshold**: suppress small differences (**default: 0**)
-- **Normalize**: stretches motion intensity to full 0–255 (enabled by default)
+- **Layout**: 2×2 grid of square 400×400 canvases (camera/motion, two videograms, self-similarity)
+- **Duration**: fixed rolling buffer length (**400** frames)
+- **Mirror**: toggle
+- **Frame Differencing**: toggle (**default: off**)
+- **Threshold**: slider (**default: 0**)
+- **Normalize**: toggle (enabled by default)
 
 ## How the Videograms Work
 - **Horizontal (row-averaged):** For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is appended to the bottom of the canvas, shifting older strips up.
