@@ -1,10 +1,11 @@
 # How it works
 
-VideoViz processes each video frame by drawing it to an offscreen canvas, reading pixels, and then updating three outputs:
+VideoViz processes each video frame by drawing it to an offscreen canvas, reading pixels, and then updating several outputs:
 
 - A **camera / motion** view (video element or diff canvas)
 - A **horizontal videogram** (row-averaged over time)
 - A **vertical videogram** (column-averaged over time)
+- A **self-similarity matrix** (similarity over recent frames)
 
 ## Horizontal videogram (row-averaged)
 For each incoming frame, compute the average color for every column \(x\) by averaging over all rows \(y\).
@@ -32,4 +33,18 @@ Then it optionally:
 - Uses a short temporal average to reduce flicker
 
 The motion/difference data is displayed in the motion canvas and also used to generate the videograms.
+
+## Self-similarity matrix (SSM)
+The self-similarity matrix is a compact “time vs time” image. Each pixel \((i, j)\) encodes how similar frame \(i\) is to frame \(j\) for the most recent history window.
+
+How to read it:
+
+- The main diagonal is highest similarity (each frame compared to itself).
+- Repeating/periodic motion produces parallel diagonal stripes.
+- Abrupt changes (cuts, occlusions, big movement changes) show up as block boundaries.
+
+What VideoViz uses as input:
+
+- With **Frame Differencing off**: features are extracted from the **raw** cropped video frames.
+- With **Frame Differencing on**: features are extracted from the **motion/diff** image.
 
