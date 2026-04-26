@@ -1,13 +1,23 @@
-VideoViz is a lightweight browser app that captures live camera video and renders two rolling videograms:
-- A horizontal (row-averaged) videogram below the video
-- A vertical (column-averaged) videogram to the right of the video
+VideoViz is a lightweight browser app that captures live camera video and renders two rolling videograms, with an optional motion (frame differencing) view.
+
+- A **horizontal (row-averaged)** videogram below the video
+- A **vertical (column-averaged)** videogram to the right of the video
+- Optional **Frame Differencing** mode to visualize motion and drive the videograms from difference data
 
 ## Features
 - Live webcam capture using `getUserMedia`
 - Real-time rolling videogram rendering on `<canvas>`
-- Adjustable sample width to control visual detail/performance
 - Responsive UI for desktop and mobile browsers
-- Graceful camera-permission error handling
+- Optional motion/difference view (threshold + normalization)
+
+## Demo (GIFs)
+Regular view:
+
+![VideoViz regular view](videoviz_regular.gif)
+
+Motion view (Frame Differencing):
+
+![VideoViz motion view](videoviz_motion.gif)
 
 ## Project Structure
 - `index.html`: App layout (controls, video preview, videogram canvases)
@@ -31,8 +41,15 @@ You can also open `index.html` directly, but some browsers are stricter about ca
 1. Click **Start Camera**.
 2. Allow camera permission when prompted.
 3. Watch both videograms update in real time.
-4. Optionally adjust **Sample width** before starting to balance speed/detail.
+4. Optionally enable **Frame Differencing** to visualize motion.
 5. Click **Stop Camera** to end capture.
+
+## Controls (current defaults)
+- **Duration**: number of frames kept in the rolling buffers (**default: 320**)
+- **Mirror**: mirrors only the camera/motion view (videograms keep a fixed orientation)
+- **Frame Differencing**: toggles motion/difference processing (**default: off**)
+- **Threshold**: suppress small differences (**default: 0**)
+- **Normalize**: stretches motion intensity to full 0–255 (enabled by default)
 
 ## How the Videograms Work
 - **Horizontal (row-averaged):** For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is appended to the bottom of the canvas, shifting older strips up.
@@ -41,13 +58,17 @@ You can also open `index.html` directly, but some browsers are stricter about ca
 ## Browser Notes
 - Requires a browser with camera and canvas support.
 - Camera access requires user permission.
-- If permission is denied, the UI displays a status message and remains usable.
+- If permission is denied, the app will not start streaming.
 
 ## Development
 - Start a local server as above
 - Open DevTools to watch console errors
 - Verify both videograms update and layout is responsive
-- See commit flow and PR screenshot tips in repo history
+ 
+## More docs
+- [Controls](Controls)
+- [How it works](How-it-works)
+- [Development](Development)
 
 ## Deploy to GitHub Pages
 This repository is configured to deploy automatically with GitHub Actions whenever `main` is updated.
