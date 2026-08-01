@@ -1,8 +1,8 @@
 VideoViz is a lightweight browser app that captures live camera video and renders two rolling videograms, with an optional motion (frame differencing) view.
 
-- A **horizontal (row-averaged)** videogram below the video
-- A **vertical (column-averaged)** videogram to the right of the video
-- Optional **Frame Differencing** mode to visualize motion and drive the videograms from difference data
+- A horizontal (row-averaged) videogram below the video
+- A vertical (column-averaged) videogram to the right of the video
+- Optional Frame Differencing mode to visualize motion and drive the videograms from difference data
 
 ## Features
 - Live webcam capture using `getUserMedia`
@@ -38,23 +38,23 @@ No build step is required.
 You can also open `index.html` directly, but some browsers are stricter about camera access from `file://` URLs.
 
 ## Usage
-1. Click **Start Camera**.
+1. Click Start Camera.
 2. Allow camera permission when prompted.
 3. Watch both videograms update in real time.
-4. Optionally enable **Frame Differencing** to visualize motion.
-5. Click **Stop Camera** to end capture.
+4. Optionally enable Frame Differencing to visualize motion.
+5. Click Stop Camera to end capture.
 
 ## Controls (current defaults)
-- **Layout**: 2×2 grid of square 400×400 canvases (camera/motion, two videograms, self-similarity)
-- **Duration**: fixed rolling buffer length (**400** frames)
-- **Mirror**: toggle
-- **Frame Differencing**: toggle (**default: off**)
-- **Threshold**: slider (**default: 0**)
-- **Normalize**: toggle (enabled by default)
+- Layout: 2×2 grid of square 400×400 canvases (camera/motion, two videograms, self-similarity)
+- Duration: fixed rolling buffer length (400 frames)
+- Mirror: toggle
+- Frame Differencing: toggle (default: off)
+- Threshold: slider (default: 0)
+- Normalize: toggle (enabled by default)
 
 ## How the Videograms Work
-- **Horizontal (row-averaged):** For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is appended to the bottom of the canvas, shifting older strips up.
-- **Vertical (column-averaged):** For each frame, average pixel values across all columns for every row, producing a 1-pixel-wide strip. This strip is appended to the right of the canvas, shifting older strips left.
+- Horizontal (row-averaged): For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is appended to the bottom of the canvas, shifting older strips up.
+- Vertical (column-averaged): For each frame, average pixel values across all columns for every row, producing a 1-pixel-wide strip. This strip is appended to the right of the canvas, shifting older strips left.
 
 ## Browser Notes
 - Requires a browser with camera and canvas support.

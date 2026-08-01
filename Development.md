@@ -11,8 +11,8 @@ Then open `http://localhost:8080`.
 
 ## Tips
 - Use a good light source to reduce camera noise (especially if you use a low threshold).
-- If performance is slow, reduce **Duration**.
-- For clearer motion, enable **Frame Differencing** and consider a small **Threshold** (e.g. 10–30).
+- If performance is slow, reduce Duration.
+- For clearer motion, enable Frame Differencing and consider a small Threshold (e.g. 10–30).
 
 ## Deploy
 This repo deploys to GitHub Pages via GitHub Actions on pushes to `main`.

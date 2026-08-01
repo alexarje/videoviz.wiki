@@ -2,10 +2,10 @@
 
 VideoViz processes each video frame by drawing it to an offscreen canvas, reading pixels, and then updating several outputs:
 
-- A **camera / motion** view (video element or diff canvas)
-- A **horizontal videogram** (row-averaged over time)
-- A **vertical videogram** (column-averaged over time)
-- A **self-similarity matrix** (similarity over recent frames)
+- A camera / motion view (video element or diff canvas)
+- A horizontal videogram (row-averaged over time)
+- A vertical videogram (column-averaged over time)
+- A self-similarity matrix (similarity over recent frames)
 
 ## Horizontal videogram (row-averaged)
 For each incoming frame, compute the average color for every column \(x\) by averaging over all rows \(y\).
@@ -28,8 +28,8 @@ When enabled, the app computes a grayscale per-pixel difference between consecut
 
 Then it optionally:
 
-- Applies **threshold** (set values below the threshold to 0)
-- Applies **normalization** (stretch current max to 255)
+- Applies threshold (set values below the threshold to 0)
+- Applies normalization (stretch current max to 255)
 - Uses a short temporal average to reduce flicker
 
 The motion/difference data is displayed in the motion canvas and also used to generate the videograms.
@@ -45,6 +45,6 @@ How to read it:
 
 What VideoViz uses as input:
 
-- With **Frame Differencing off**: features are extracted from the **raw** cropped video frames.
-- With **Frame Differencing on**: features are extracted from the **motion/diff** image.
+- With Frame Differencing off: features are extracted from the raw cropped video frames.
+- With Frame Differencing on: features are extracted from the motion/diff image.
 
