@@ -53,8 +53,8 @@ Opening `index.html` directly also works, but some browsers are stricter about c
 - Normalize: toggle (enabled by default)
 
 ## How the Videograms Work
-- Horizontal (row-averaged): For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is appended to the bottom of the canvas, shifting older strips up.
-- Vertical (column-averaged): For each frame, average pixel values across all columns for every row, producing a 1-pixel-wide strip. This strip is appended to the right of the canvas, shifting older strips left.
+- Horizontal (row-averaged): For each frame, average pixel values across all rows for every column, producing a 1-pixel-high strip. This strip is inserted at the top of the canvas, shifting older strips down.
+- Vertical (column-averaged): For each frame, average pixel values across all columns for every row, producing a 1-pixel-wide strip. This strip is inserted at the left of the canvas, shifting older strips right.
 
 ## Browser Notes
 - Requires a browser with camera and canvas support.
