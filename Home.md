@@ -2,13 +2,13 @@ VideoViz is a lightweight browser app that captures live camera video and render
 
 - A horizontal (row-averaged) videogram below the video
 - A vertical (column-averaged) videogram to the right of the video
-- Optional Frame Differencing mode to visualize motion and drive the videograms from difference data
+- Optional Frame Differencing mode to visualise motion and drive the videograms from difference data
 
 ## Features
 - Live webcam capture using `getUserMedia`
 - Real-time rolling videogram rendering on `<canvas>`
 - Responsive UI for desktop and mobile browsers
-- Optional motion/difference view (threshold + normalization)
+- Optional motion/difference view (threshold + normalisation)
 
 ## Demo (GIFs)
 Regular view:
@@ -35,13 +35,13 @@ No build step is required.
    ```
 4. Open `http://localhost:8080` in a modern browser.
 
-You can also open `index.html` directly, but some browsers are stricter about camera access from `file://` URLs.
+Opening `index.html` directly also works, but some browsers are stricter about camera access from `file://` URLs.
 
 ## Usage
 1. Click Start Camera.
 2. Allow camera permission when prompted.
 3. Watch both videograms update in real time.
-4. Optionally enable Frame Differencing to visualize motion.
+4. Optionally enable Frame Differencing to visualise motion.
 5. Click Stop Camera to end capture.
 
 ## Controls (current defaults)
@@ -79,5 +79,5 @@ This repository is configured to deploy automatically with GitHub Actions whenev
 - Publish target: GitHub Pages environment
 - Site URL: `https://alexarje.github.io/videoviz/`
 
-## License
+## Licence
 See `LICENSE`.

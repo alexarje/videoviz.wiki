@@ -1,7 +1,5 @@
-# Controls
-
 ## Duration
-Duration is currently fixed (no slider).
+Duration is fixed, and there is no slider.
 
 - Fixed value: 400 frames (to match the square videogram canvases).
 
@@ -9,10 +7,10 @@ Duration is currently fixed (no slider).
 Mirrors the camera (and motion) view only. Videograms keep a fixed orientation so they remain comparable over time.
 
 ## Frame Differencing (motion view)
-When enabled, VideoViz computes a per-pixel grayscale difference between the current and previous frame.
+When enabled, VideoViz computes a per-pixel greyscale difference between the current and previous frame.
 
 - The camera view switches to a motion/difference canvas once a diff frame is available.
-- The videograms are driven by the difference data (so they emphasize motion).
+- The videograms are driven by the difference data (so they emphasise motion).
 
 ### Threshold
 Suppresses small differences:
@@ -23,8 +21,8 @@ Suppresses small differences:
 ### Normalize
 If enabled, the current diff frame is scaled so the brightest motion becomes 255.
 
-- Useful to make subtle motion visible.
-- With a non-zero threshold, normalization happens after thresholding.
+- This makes subtle motion visible.
+- With a non-zero threshold, normalisation happens after thresholding.
 
 ## Self-similarity
 The self-similarity matrix is computed over recent frames:
